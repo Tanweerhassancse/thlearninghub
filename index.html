@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>THLearningHUB | Telecom &amp; RF Notes</title><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:#f5f7fb;--card:#fff;--fg:#0b1533;--mute:#56617d;--line:#dde3ef;--blue:#2447f5}
+@media(prefers-color-scheme:dark){:root{--bg:#090f22;--card:#121a33;--fg:#eef1fb;--mute:#a3aecb;--line:#26314f;--blue:#7d95ff}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}.w{max-width:1140px;margin:auto;padding:0 20px}
+#offer{background:#0b1533;color:#fff;text-align:center;padding:9px 14px;font-weight:700}#offer b{color:#ffd23f}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}nav .w{display:flex;justify-content:space-between;align-items:center;padding-block:14px;font-weight:700}
+.logo{font-weight:800;font-size:1.25rem}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;padding-block:60px}
+h1{font-size:clamp(2.2rem,5.5vw,4rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 18px}h2{font-size:2rem;letter-spacing:-.02em;margin:0 0 20px}
+.btn{display:inline-block;background:#2447f5;color:#fff;padding:12px 22px;border-radius:99px;font-weight:700;text-align:center}.btn:hover{background:#0f2cc0}
+.map{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#19b56a55 0 24%,#ffd23f55 25% 45%,#ff7a3d40 46% 62%,transparent 63%),repeating-radial-gradient(circle,transparent 0 39px,var(--line) 40px 41px)}
+.map img{width:56%;border-radius:18px;box-shadow:0 24px 60px #0b153355;transform:rotate(-4deg)}
+.stats{display:flex;flex-wrap:wrap;gap:36px;padding-block:22px;border-block:1px solid var(--line)}.stats b{display:block;font-size:2rem}.stats span,p.m,s{color:var(--mute)}
+section{padding-block:56px}
+input{width:100%;padding:14px 20px;font:inherit;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 28px}.chips button{font:600 .9rem inherit;font-family:inherit;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}.chips button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}.card:hover{border-color:var(--blue)}
+.card img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff}.body{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1}h3{font-size:1rem;margin:0;flex:1;line-height:1.4}
+.price{font-size:1.4rem;font-weight:800;margin-right:8px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}summary{font-weight:700;cursor:pointer}
+footer{background:#0b1533;color:#fff;padding-block:40px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+</style></head><body><div id="offer">Year-end offer: <b>30% off</b> till 31 December with code <b>YEAREND30</b></div>
+<nav><div class="w"><span class="logo">THLearningHUB</span><span><a href="#notes">Notes</a> &nbsp; <a href="#faq">FAQ</a> &nbsp; <a href="#contact">Contact</a></span></div></nav>
+<header class="w hero"><div><h1>Better notes. Stronger signal in your next interview.</h1><p class="m">LTE, 5G, RF optimisation and drive test PDF notes, put together by a working telecom engineer.</p><a class="btn" href="#notes">Browse all notes</a></div><div class="map" id="map"></div></header>
+<div class="w"><div class="stats"><div><b>221</b><span>notes in the master bundle</span></div><div><b>4,847</b><span>pages in that bundle</span></div><div><b>6+</b><span>years of field experience</span></div></div></div>
+<main class="w"><section id="notes"><h2>Find your notes</h2><input id="q" type="search" placeholder="Search by topic" aria-label="Search notes"><div class="chips" id="chips"></div><div class="grid" id="grid"></div><p id="none" hidden>No notes match. Choose All or try another word.</p></section>
+<section id="faq"><h2>Questions</h2><details><summary>How do I get the notes?</summary><p>They are digital PDF downloads from Gumroad. Nothing is shipped.</p></details><details><summary>How do I use the discount?</summary><p>Enter YEAREND30 at checkout before 31 December ends.</p></details><details><summary>Who writes them?</summary><p>I’m Tanweer Hassan, a Telecom / RF and Radio Network Optimization engineer.</p></details></section></main>
+<footer id="contact"><div class="w"><b>THLearningHUB</b>, Patna<br><a href="tel:+917842552151">+91 78425 52151</a><br><a href="mailto:tanweerhassancse@gmail.com">tanweerhassancse@gmail.com</a></div></footer><script>const B="https://tanweerhassan.gumroad.com/l/",I="https://public-files.gumroad.com/";
+// [name, price in USD, gumroad slug, cover id]
+const P=[
+["Ultimate Telecom & RF Engineering Master Bundle – 221 Notes",49.99,"telecom-master-bundle","xmz1f3vjkci3bi2ug80837z3ztho"],
+["Telecom & RAN Complete Notes Collection (2G/3G, LTE/RAN, 5G)",14.99,"telecom-ran-complete-notes","4awe6229bsxnfzczsrnugagg20wc"],
+["Telecom & RAN Master Interview & RF Engineering Toolkit",12.99,"telecom-interview-master-toolkit","v2rx9oc91ts863h3jkn1jr1e0l38"],
+["RF Protocol Master Notes (Basic to Advanced)",9.99,"rf-protocol-master-notes","fjm0y8k1tyd9644fa8mvs7echdfy"],
+["LTE, 5G RAN & Next-Gen Telecom Vault (10 Master Guides)",12.99,"lte-5g-ran-nextgen-vault","44753c8smcmmr5rx7yl5axvv7fl5"],
+["RF Engineering & Drive Test Master Pack (8-in-1)",9.99,"rf-drive-test-master-pack","ymo0crqpsv33tf8shskudazdcs6s"],
+["LTE, 5G & 6G RAN Engineering – Ultimate Master Bundle",24.99,"lte-5g-6g-ran-master-bundle","zwjtfuqfmbli5ezw4uuh6y5x4olf"],
+["AI & Automation Master Guide for Telecom Engineers",24.99,"telecom-ai-automation-notes","4uw6tsgl9608nvuby0dz641g8480"],
+["Antenna Engineering Master Bundle – 19 Notes",9.99,"antenna-engineering-master-bundle","l0vla0re9kteop2n56lxnexj0dbs"],
+["Telecom & RF Optimization Master Bundle – 11 Notes",14.99,"telecom-rf-optimization-notes","od4804utt6o4ptj9nhr1d1p58cqb"],
+["114 Live Ericsson Parameters – Real Network Values",18.99,"114-rf-optimization-parameters","p8cx3vkx20qb84or5kni1y0s624d"],
+["LTE & 5G RAN Integration & Commissioning",7.99,"lte-5g-ran-complete-notes","u4k3t3e16o1imm555o2zqdgkw004"],
+["Drive Test Engineer Book",7.99,"edyjpw","wm7gxyksaa9v6kzvnqxr7rgrtc96"],
+["Telecom Security Master Bundle – 9 Notes",4.99,"telecom-security-master-bundle","r4vsepbzaq2ffy4xgvibl26fcid7"],
+["Telecom Cloud, SDN, NFV & Kubernetes Notes",4.99,"telecom-cloud-sdn-nfv-kubernetes-notes","ednq1wmrfw56ccpqi0eev7mqi5ox"],
+["End-to-End 4G/5G Core Network & Troubleshooting Guide",4.99,"4g-5g-core-network-notes","a9w1btuzkab0piczbxjv5qgbtooz"],
+["RF Engineer Interview Questions & Answers",4.99,"Rf-engineer-interview","0ieceq9p8ct40blmqx72sdtwb9ot"],
+["222 Short Forms + 80+ Formulas + 5G Guide",0,"rf-mega-bundle-free","l1vzg96fxvthn2ndtbl2ggf9tn6l"]];
+const sale=Date.now()<=Date.parse("2026-12-31T23:59:59+05:30");
+if(!sale)document.getElementById("offer").remove();
+const $=id=>document.getElementById(id);
+$("map").innerHTML=`<img src="${I+P[0][3]}" alt="Master bundle cover">`;
+$("grid").innerHTML=P.map(([n,p,s,c])=>{const off=sale&&p>0;return `<article class="card"><img loading="lazy" src="${I+c}" alt="${n} cover"><div class="body"><h3>${n}</h3><div><span class="price">${p?"$"+(off?p*.7:p).toFixed(2):"Free"}</span>${off?`<s>$${p}</s>`:""}</div><a class="btn" target="_blank" rel="noopener" href="${B+s+(off?"/YEAREND30":"")}">${p?"Buy now":"Get free"}</a></div></article>`}).join("");
+const C={All:/./,Bundles:/bundle|collection|vault|pack|toolkit/i,"LTE & 5G":/lte|5g/i,"RF & Drive test":/rf|drive|antenna/i,Interview:/interview/i,"AI & Cloud":/\bai\b|cloud/i};
+let cat="All";
+function filter(){const q=$("q").value.toLowerCase();let k=0;[...$("grid").children].forEach((el,i)=>{const n=P[i][0],show=C[cat].test(n)&&n.toLowerCase().includes(q);el.style.display=show?"":"none";k+=show});$("none").hidden=k>0}
+$("chips").innerHTML=Object.keys(C).map(c=>`<button aria-pressed="${c==="All"}">${c}</button>`).join("");
+$("chips").onclick=e=>{if(e.target.tagName!=="BUTTON")return;cat=e.target.textContent;[...$("chips").children].forEach(b=>b.setAttribute("aria-pressed",b===e.target));filter()};
+$("q").oninput=filter;</script></body></html>
